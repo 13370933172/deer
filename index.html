@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>deer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="start-screen" class="screen">
+            <h1>🦌deer</h1>
+            <p class="subtitle">Deer Run Game</p>
+            <div id="skin-selector">
+                <h3>选择皮肤</h3>
+                <div id="skin-options">
+                    <button class="skin-option selected" data-skin="default" title="灰小鹿">
+                        <div class="skin-preview default-skin"></div>
+                        <span>灰小鹿</span>
+                    </button>
+                    <button class="skin-option" data-skin="red" title="红小鹿">
+                        <div class="skin-preview red-skin"></div>
+                        <span>红小鹿</span>
+                    </button>
+                    <button class="skin-option" data-skin="blue" title="蓝小鹿">
+                        <div class="skin-preview blue-skin"></div>
+                        <span>蓝小鹿</span>
+                    </button>
+                    <button class="skin-option" data-skin="green" title="绿小鹿">
+                        <div class="skin-preview green-skin"></div>
+                        <span>绿小鹿</span>
+                    </button>
+                    <button class="skin-option" data-skin="purple" title="紫小鹿">
+                        <div class="skin-preview purple-skin"></div>
+                        <span>紫小鹿</span>
+                    </button>
+                    <button class="skin-option" data-skin="gold" title="金小鹿">
+                        <div class="skin-preview gold-skin"></div>
+                        <span>金小鹿</span>
+                    </button>
+                </div>
+            </div>
+            <div class="menu-buttons">
+                <button id="start-btn" class="game-btn">开始游戏</button>
+                <button id="leaderboard-btn-start" class="game-btn secondary">排行榜</button>
+            </div>
+            <div class="instructions">
+                <p>按 <kbd>空格键</kbd> 或 <kbd>↑</kbd> 跳跃</p>
+                <p>按 <kbd>↓</kbd> 下蹲</p>
+            </div>
+        </div>
+
+        <div id="game-screen" class="screen hidden">
+            <div id="score-display">
+                <span id="current-score">分数: 0</span>
+                <span id="high-score">最高分: 0</span>
+            </div>
+            <canvas id="game-canvas"></canvas>
+            <div id="virtual-controls">
+                <button id="duck-btn" class="control-btn">
+                    <span class="btn-icon">⬇️</span>
+                    <span class="btn-text">下蹲</span>
+                </button>
+                <button id="jump-btn" class="control-btn primary">
+                    <span class="btn-icon">⬆️</span>
+                    <span class="btn-text">跳跃</span>
+                </button>
+            </div>
+            <div id="pause-overlay" class="hidden">
+                <p>游戏暂停</p>
+                <p>按空格键继续</p>
+            </div>
+        </div>
+
+        <div id="gameover-screen" class="screen hidden">
+            <h2>游戏结束</h2>
+            <div id="final-score-display">
+                <p>本次得分: <span id="final-score">0</span></p>
+                <p id="new-record" class="hidden">🎉 新纪录!</p>
+            </div>
+            <div id="name-input-container" class="hidden">
+                <p>恭喜进入排行榜!</p>
+                <input type="text" id="player-name" placeholder="输入你的名字" maxlength="10">
+                <button id="save-score-btn" class="game-btn">保存分数</button>
+            </div>
+            <div class="menu-buttons">
+                <button id="restart-btn" class="game-btn">重新开始</button>
+                <button id="leaderboard-btn-over" class="game-btn secondary">排行榜</button>
+                <button id="home-btn" class="game-btn secondary">返回首页</button>
+            </div>
+        </div>
+
+        <div id="leaderboard-screen" class="screen hidden">
+            <h2>🏆 排行榜</h2>
+            <div id="leaderboard-list">
+                <table id="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>排名</th>
+                            <th>玩家</th>
+                            <th>分数</th>
+                            <th>日期</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                    </tbody>
+                </table>
+                <p id="no-records" class="hidden">暂无记录</p>
+            </div>
+            <div class="menu-buttons">
+                <button id="back-btn" class="game-btn">返回</button>
+                <button id="clear-leaderboard-btn" class="game-btn secondary danger">清空排行榜</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
